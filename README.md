@@ -2,6 +2,8 @@
 
 EPUB CDR reconstructs EPUB 2 and EPUB 3 inputs as static EPUB 3.3 publications. It emits new XHTML, CSS, navigation, metadata, image containers and ZIP records. Output fonts can only come from digest-pinned upstream sources. A content-derived UUID lets the verifier compare the entire rebuilt archive byte for byte.
 
+[Sample acceptance results and reader checks](VALIDATION.md)
+
 ## Local batch
 
 Use Linux x86-64 with Docker, space for two runtime filesystems, and a private directory for the book collection. Build from this checkout. The build fetches the pinned browser image, Python wheels, fonts, EPUBCheck, epub.js and renderer. Book processing runs offline.
