@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+.pytest_cache
+.hypothesis
+.tools
+runs
+*.epub
+dist
+build

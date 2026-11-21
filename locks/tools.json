@@ -1,0 +1,20 @@
+[
+  {
+    "target": "epub.min.js",
+    "url": "https://registry.npmjs.org/epubjs/-/epubjs-0.3.93.tgz",
+    "sha256": "180b33059ca15e2b4f129eb7fef6cae0bf6005c02af5194d13e5cb48378d538f",
+    "member": "package/dist/epub.min.js"
+  },
+  {
+    "target": "jszip.min.js",
+    "url": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz",
+    "sha256": "5117f4a2a645aeb307bf3b829c575ad58135cc97e75291e594532ab5b5b21b23",
+    "member": "package/dist/jszip.min.js"
+  },
+  {
+    "target": "resvg",
+    "url": "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-linux-x86_64.tar.gz",
+    "sha256": "5d1c9ffd43c82fb802d92cef8100055c612cd3e248d5a787c20079293a456e21",
+    "member": "resvg"
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "NotoEmoji.ttf": {
+    "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551",
+    "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf"
+  },
+  "NotoNaskhArabic.ttf": {
+    "sha256": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoNaskhArabic/NotoNaskhArabic-Regular.ttf"
+  },
+  "NotoNastaliqUrdu.ttf": {
+    "sha256": "2fd7b78ce48768b4d7b251457191e0f6db4c85e966a8a10a1f04e196dad35bb6",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoNastaliqUrdu/NotoNastaliqUrdu-Regular.ttf"
+  },
+  "NotoSans.ttf": {
+    "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Regular.ttf"
+  },
+  "NotoSansJP.ttf": {
+    "sha256": "f4b373b226668ee33a6e54b02823dcd2d1209f17159f777421ae8c2275160369",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf"
+  },
+  "NotoSansKR.ttf": {
+    "sha256": "9e1d729e7e2b36f9ef439da102f8c134c10aabe46f1c843bf0aca5c043b86f76",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf"
+  },
+  "NotoSansMath.ttf": {
+    "sha256": "80b61fd613d3519197e64fff6f7e71fdc7f3e6526440ea4115b554ef7fd59af7",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansMath/NotoSansMath-Regular.ttf"
+  },
+  "NotoSansMono.ttf": {
+    "sha256": "d9e2b23d19f8230be7146f409a52b1d23117e635e28f2e2892cf91b7382f325b",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansMono/NotoSansMono-Regular.ttf"
+  },
+  "NotoSansSC.ttf": {
+    "sha256": "d68bafcb48a2707749396aa12bbbd833cb70401f3a9a689fd2902c7e0d295964",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf"
+  },
+  "NotoSansSymbols.ttf": {
+    "sha256": "8f02f31959bbdf6061547a188248e13f84dc5fdd940326ec494675f453f072bb",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansSymbols/NotoSansSymbols-Regular.ttf"
+  },
+  "NotoSansSymbols2.ttf": {
+    "sha256": "630846d528dbe4c4981370a4d0a9475a1fd1491a129bb411f8e157cdb5de13c6",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansSymbols2/NotoSansSymbols2-Regular.ttf"
+  },
+  "NotoSansTC.ttf": {
+    "sha256": "ac091cc8cd19e848202afc8fe6d3809b4526c8fdbdb4be82da20c4f785949591",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/TTF/Subset/NotoSansTC-VF.ttf"
+  },
+  "NotoSerif.ttf": {
+    "sha256": "c8f669ceb2c9c60ccf55198b305e08a997ffca79a38cc7eeb551e643cbe66505",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerif/NotoSerif-Regular.ttf"
+  },
+  "NotoSerifArmenian.ttf": {
+    "sha256": "d1970a69c54a03d44371f3825738832783fea983c3ae2c030d2515390d8376e3",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifArmenian/NotoSerifArmenian-Regular.ttf"
+  },
+  "NotoSerifBengali.ttf": {
+    "sha256": "04935aea18655c451d05b1d4bb5bdc835226a221663f89a2ecfbcfdc4483e399",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifBengali/NotoSerifBengali-Regular.ttf"
+  },
+  "NotoSerifDevanagari.ttf": {
+    "sha256": "7d4e2b1a7712840218a2726d598490647959ed1104934f3d30a72e77b7c51dad",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifDevanagari/NotoSerifDevanagari-Regular.ttf"
+  },
+  "NotoSerifEthiopic.ttf": {
+    "sha256": "25983a0af987cef4f615e4dbebd25d66ffd4692a40241272b462d74915f519fe",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifEthiopic/NotoSerifEthiopic-Regular.ttf"
+  },
+  "NotoSerifGeorgian.ttf": {
+    "sha256": "8a5614430701ffaa134cf7745468c75cfe6b3c849c5a526cbb92312ec07fc26e",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifGeorgian/NotoSerifGeorgian-Regular.ttf"
+  },
+  "NotoSerifGujarati.ttf": {
+    "sha256": "e2f5198b0d222a018cb61f9b1ad367aed0f44106b79e416863f4373df3d4ebe0",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifGujarati/NotoSerifGujarati-Regular.ttf"
+  },
+  "NotoSerifGurmukhi.ttf": {
+    "sha256": "e1eaad136a435f6dfa5f0ddd20283b5b8457e04277fd0172170b5972130c05b0",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifGurmukhi/NotoSerifGurmukhi-Regular.ttf"
+  },
+  "NotoSerifHebrew.ttf": {
+    "sha256": "972cfce9bad925c350e0e1a0e79457543fcdc44adab1aa8adeae7b55985cf74b",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifHebrew/NotoSerifHebrew-Regular.ttf"
+  },
+  "NotoSerifJP.ttf": {
+    "sha256": "99999f906b3793c7c97661a05ef9d53488d488604683b308c756d084b71df7d1",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/Variable/TTF/Subset/NotoSerifJP-VF.ttf"
+  },
+  "NotoSerifKR.ttf": {
+    "sha256": "4c6da64568466ab21d7dabe2338696aee6a5e0314d411e34b8410767e569e12d",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/Variable/TTF/Subset/NotoSerifKR-VF.ttf"
+  },
+  "NotoSerifKannada.ttf": {
+    "sha256": "13621affeebd95198c35c98aaf40027e93c611051490bb48f4766b28f36debd6",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifKannada/NotoSerifKannada-Regular.ttf"
+  },
+  "NotoSerifKhmer.ttf": {
+    "sha256": "97f00cabc9f55ec1fc74e1e7d84e92e2fdd260a641b31313e8d99b136a289424",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifKhmer/NotoSerifKhmer-Regular.ttf"
+  },
+  "NotoSerifLao.ttf": {
+    "sha256": "55845d2fdb33b8a7ea44dcf980ea5c986af860f0fd5f36d1e3a98c173bd4d6f1",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifLao/NotoSerifLao-Regular.ttf"
+  },
+  "NotoSerifMalayalam.ttf": {
+    "sha256": "78e06f3779a8bfa022692f8c333bf01c35b6f52de1cf1a07c259122d49f2f1c4",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifMalayalam/NotoSerifMalayalam-Regular.ttf"
+  },
+  "NotoSerifMyanmar.ttf": {
+    "sha256": "be851bee6c1dad293c176473a62b61f59bbc516bd0e238e7db2b19be5f69e0f8",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifMyanmar/NotoSerifMyanmar-Regular.ttf"
+  },
+  "NotoSerifSC.ttf": {
+    "sha256": "5326cfb097e3ab26fcb39329752b5c0a439bf8d5c4649520e4b492939c352a09",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf"
+  },
+  "NotoSerifSinhala.ttf": {
+    "sha256": "3f5436fa46dd8c31f676021296d448059bea40621aa8a671fcc20beefd812cb0",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifSinhala/NotoSerifSinhala-Regular.ttf"
+  },
+  "NotoSerifTC.ttf": {
+    "sha256": "c2f466b741797d917aff27089f1c2eba2fe42c46ca410e2dbd39a8e95d0e5e3a",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/Variable/TTF/Subset/NotoSerifTC-VF.ttf"
+  },
+  "NotoSerifTamil.ttf": {
+    "sha256": "ceca1de97e8b2b65c1a7b7b0a62c6015d20c1544ecbfb4b1dd044bf6f56e0cb8",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifTamil/NotoSerifTamil-Regular.ttf"
+  },
+  "NotoSerifTelugu.ttf": {
+    "sha256": "02cf5610b0aa2dc1ab66ed8edadad207ffb86b85eea4889a0b229f041a4b4bf9",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifTelugu/NotoSerifTelugu-Regular.ttf"
+  },
+  "NotoSerifThai.ttf": {
+    "sha256": "36718303c18459aa1a6010c71566b1487b4385e923cb13e367ff7e7fba218ae0",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifThai/NotoSerifThai-Regular.ttf"
+  },
+  "NotoSerifTibetan.ttf": {
+    "sha256": "3dd3876c670008cef5e29a79392fc8874d9bb9e349fc54755b2861c050c0fd7c",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSerifTibetan/NotoSerifTibetan-Regular.ttf"
+  },
+  "STIXTwoMath-Regular.ttf": {
+    "sha256": "562551b15b836e6e01d1b7350909baf3c8c8d83260c1190fbf4544333e6936de",
+    "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/stixtwomath/STIXTwoMath-Regular.ttf"
+  },
+  "STIXTwoText.ttf": {
+    "sha256": "7962b8b7811e6a896c9a91a0bccbb5241047770eb24d4997c5cb5fe21d5c0df2",
+    "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/stixtwotext/STIXTwoText%5Bwght%5D.ttf"
+  },
+  "cjk-OFL.txt": {
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE"
+  },
+  "noto-OFL.txt": {
+    "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE"
+  },
+  "notoemoji-OFL.txt": {
+    "sha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
+    "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/notoemoji/OFL.txt"
+  },
+  "stixtwomath-OFL.txt": {
+    "sha256": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a",
+    "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/stixtwomath/OFL.txt"
+  },
+  "stixtwotext-OFL.txt": {
+    "sha256": "62c0967a997b9691326d35b1f90baf085a557327b711618bc4161325ce1bb1b2",
+    "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/stixtwotext/OFL.txt"
+  }
+}

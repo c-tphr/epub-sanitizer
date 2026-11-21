@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "element": {
+      "type": "object",
+      "required": [
+        "tag",
+        "attrs",
+        "children"
+      ],
+      "properties": {
+        "tag": {
+          "type": "string"
+        },
+        "attrs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "maxProperties": 64
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/element"
+              }
+            ]
+          },
+          "maxItems": 500000
+        }
+      },
+      "additionalProperties": false
+    },
+    "chapter": {
+      "type": "object",
+      "required": [
+        "title",
+        "body",
+        "linear"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/element"
+              }
+            ]
+          },
+          "maxItems": 500000
+        },
+        "linear": {
+          "type": "boolean"
+        },
+        "viewport": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "spread": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "required": [
+        "mode",
+        "width",
+        "height",
+        "pixels"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "L",
+            "RGB",
+            "RGBA"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pixels": {
+          "type": "string",
+          "contentEncoding": "base64"
+        },
+        "dct": {
+          "type": "object",
+          "required": [
+            "sampling",
+            "blocks"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sampling": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "blocks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "contentEncoding": "base64"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "nav": {
+      "type": "object",
+      "required": [
+        "label",
+        "href",
+        "depth"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      },
+      "additionalProperties": false
+    },
+    "landmark": {
+      "type": "object",
+      "required": [
+        "label",
+        "href",
+        "depth"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "title",
+    "language",
+    "metadata",
+    "chapters",
+    "images",
+    "styles",
+    "cover",
+    "direction",
+    "nav",
+    "pages",
+    "landmarks"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5000
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chapter"
+      },
+      "maxItems": 5000,
+      "minItems": 1
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/image"
+      },
+      "maxItems": 10000
+    },
+    "styles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "maxProperties": 64
+      }
+    },
+    "cover": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "",
+        "ltr",
+        "rtl"
+      ]
+    },
+    "nav": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nav"
+      },
+      "maxItems": 5000
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nav"
+      },
+      "maxItems": 5000
+    },
+    "landmarks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/landmark"
+      },
+      "maxItems": 5000
+    },
+    "credits": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "value",
+          "refinements"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "title",
+              "creator",
+              "contributor"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "language": {
+            "type": "string"
+          },
+          "refinements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "property",
+                "value"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "property": {
+                  "enum": [
+                    "title-type",
+                    "role",
+                    "file-as",
+                    "alternate-script"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                "language": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
