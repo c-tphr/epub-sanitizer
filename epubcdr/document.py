@@ -151,7 +151,7 @@ def normalize(items):
         if t=="math":
             dst.append(n)
             continue
-        if t in HEAD and anc & HEAD or t in ("li","dt","dd") and t in anc:
+        if t in HEAD and anc & HEAD or t in ("li","dt","dd","dfn") and t in anc:
             n["tag"]=t="span"
         if t=="ruby" and "ruby" in anc or t=="rt" and any(isinstance(c,dict) and c["tag"] in BLOCK for c,_,_ in ir.nodes(n["children"])):
             n["children"]=[text_of(n["children"])]

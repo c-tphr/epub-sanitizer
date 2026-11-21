@@ -69,3 +69,13 @@ def test_generated_packages_are_fixed_points(rows):
     book=fixture([element(tag,text) for tag,text in rows])
     rebuilt=package(book,OPTIONS)[0]
     assert package(ingest(rebuilt,OPTIONS)[0],OPTIONS)[0]==rebuilt
+
+def test_optional_xml_limit_drops_only_asset():
+    from epubcdr.ingest import Context
+    audit={}
+    blob=b'<svg xmlns="http://www.w3.org/2000/svg"><path d="'+b"1 "*40000+b'"/></svg>'
+    ctx=Context({"cover.svg":blob},{"cover.svg":"image/svg+xml"},OPTIONS,audit)
+    assert not ctx.classify("cover.svg")
+    assert audit["counts"]["RESOURCE_LIMIT_DROPPED"]==1
+    ctx=Context({"cover.svg":blob},{"cover.svg":"image/svg+xml"},OPTIONS,{})
+    with pytest.raises(Reject,match="LIMIT_EXCEEDED"):ctx.classify("cover.svg",spine=True)

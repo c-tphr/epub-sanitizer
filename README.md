@@ -90,6 +90,8 @@ docker run --rm --network=none --entrypoint python -e PYTHONPATH=/opt/epubcdr \
 
 The generated-IR campaign batches independent trees into chapters and publications and checks round-trip structure, G1, G3, G4 and EPUBCheck. Hypothesis exercises serialization with text metacharacters and multilingual content. Tests also cover recovery, containment, JPEG coefficients, SVG, math, fixed layout and custom symbols. The Atheris entry point accepts `zip`, `xml`, `css` and `ir` as its first argument followed by libFuzzer options and corpus directories. Use a disposable, resource-limited runtime for fuzzing.
 
+To stage the two pinned public reference publications, run `python -m tools.public_corpus /path/to/private-inputs` from the repository root. Their source URLs, SHA-256 digests and expected dispositions are in [the public corpus manifest](tests/corpus/public.json). Use separate A and B runs as for the supplied sample books.
+
 For a dependency update, regenerate the platform wheel hashes, verify upstream font and binary digests, rebuild both runtimes, and rerun the property campaign, corpus, browser tests and sample acceptance report. Run these local commands when checking monthly browser drift or preparing CI.
 
 ## Limits

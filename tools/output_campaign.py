@@ -8,8 +8,8 @@ import json
 import random
 import time
 from epubcdr.conformance import EpubCheck
-from epubcdr.gates import inspect_candidate, events, parse
-from epubcdr.package import package,XHTML
+from epubcdr.gates import inspect_candidate, attribute, parse
+from epubcdr.package import package,XHTML,MATH
 from epubcdr.zipgate import read_zip
 
 def node(tag,*children):
@@ -18,6 +18,33 @@ def node(tag,*children):
 def book(chapters):
     return {"title":"Generated corpus","language":"en","metadata":{},"chapters":chapters,
             "nav":[],"pages":[],"landmarks":[],"images":[],"cover":None,"direction":"","styles":{}}
+
+def generated_tree(rng):
+    """Choose a valid block production, then generate independent inline nesting."""
+    special=rng.choice(["&","]]>",'x</p',"<"+"!--","\u2028","𐐀","é","ر","न","漢","🪶",'"'])
+    leaf=special+str(rng.getrandbits(64))
+    inline=leaf
+    definition=False
+    for _ in range(rng.randint(1,4)):
+        tag=rng.choice(["abbr","b","bdi","cite","code","dfn","em","i","kbd","mark","q","s","samp","small","span","strong","sub","sup","u","var"])
+        if tag=="dfn" and definition: tag="span"
+        definition=definition or tag=="dfn"
+        inline=node(tag,inline)
+        if tag=="bdi": inline["attrs"]["dir"]="auto"
+    choice=rng.randrange(9)
+    if choice==0: body=node("blockquote",node("p",inline))
+    elif choice==1: body=node("ul",node("li",inline),node("li","Next"))
+    elif choice==2: body=node("table",node("tbody",node("tr",node("th","Header"),node("td",inline))))
+    elif choice==3: body=node("dl",node("dt","Term"),node("dd",inline))
+    elif choice==4: body=node("figure",node("p",inline),node("figcaption","Caption"))
+    elif choice==5: body=node("p",node("ruby","漢",node("rt","かん")),inline)
+    elif choice==6: body=node("aside",node("p",inline,node("br"),"Next"))
+    elif choice==7:
+        formula=node("math",node("mrow",node("mi","x"),node("mo","+"),node("mn","1")))
+        formula["attrs"]={"alttext":"x plus one"}
+        body=node("p",inline,formula)
+    else: body=node("div",node("p",inline),node("hr"),node("p","Next"))
+    return node("section",node(rng.choice(["h2","h3","h4"]),"Title"),body)
 
 def run(total,seed):
     rng=random.Random(seed)
@@ -31,10 +58,7 @@ def run(total,seed):
             for n in range(10):
                 trees=[]
                 for i in range(min(100,total-done)):
-                    value=rng.choice(["&","]]>",'x</p',"<"+"!--","\u2028","𐐀","é","ر","न","漢","🪶",'"'])+str(rng.getrandbits(64))
-                    child=node(rng.choice(["b","i","em","span","strong","q","code"]),value)
-                    tree=node("section",node("h2","Title"),node("p",child," End"))
-                    trees.append(tree)
+                    trees.append(generated_tree(rng))
                     done+=1
                 if trees: chapters.append({"title":f"Chapter {n+1}","linear":True,"body":trees})
             data,_=package(book(chapters),opts)
@@ -45,7 +69,10 @@ def run(total,seed):
                 stack=list(zip(ch["body"],body,strict=True))
                 while stack:
                     expected,actual=stack.pop()
-                    assert actual.tag=="{"+XHTML+"}"+expected["tag"] and not actual.attrib
+                    from epubcdr.ir import MATH as MATH_TAGS
+                    namespace=MATH if expected["tag"] in MATH_TAGS else XHTML
+                    assert actual.tag=="{"+namespace+"}"+expected["tag"]
+                    assert {attribute(k):v for k,v in actual.attrib.items()}==expected["attrs"]
                     text=actual.text or ""
                     elements=iter(actual)
                     for child in expected["children"]:

@@ -109,3 +109,11 @@ def test_metadata_refinements_and_collection():
     from epubcdr.zipgate import read_zip
     opf=read_zip(data)[0]['OEBPS/package.opf']
     assert b'scheme="marc:relators"' in opf and b'refines="#series1"' in opf
+
+def test_nested_definition_normalization():
+    from tests.test_ingestion import book
+    b,_=ingest(book("<p><dfn>One <dfn>two</dfn></dfn></p>"),OPTIONS)
+    data,_=package(b,OPTIONS)
+    from epubcdr.zipgate import read_zip
+    assert read_zip(data)[0]["OEBPS/t/c0001.xhtml"].count(b"<dfn>")==1
+    assert package(ingest(data,OPTIONS)[0],OPTIONS)[0]==data

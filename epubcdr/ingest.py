@@ -188,7 +188,10 @@ class Context:
                 recover=hint in ("application/xhtml+xml","text/html") or path.lower().endswith((".xhtml",".html",".htm"))
                 try: root,was_recovered=parse(data,recover=recover)
                 except Reject as e:
-                    if e.code!="PACKAGE_INVALID" or spine: raise
+                    if spine or e.code not in ("PACKAGE_INVALID","LIMIT_EXCEEDED"): raise
+                    # Degrade an optional resource at its own parsing boundary.
+                    # The XML document is never admitted past the failed limit.
+                    if e.code=="LIMIT_EXCEEDED": record(self.audit,"RESOURCE_LIMIT_DROPPED")
                     root=None
                 kind=""
                 if root is not None:

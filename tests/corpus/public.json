@@ -1,0 +1,16 @@
+[
+  {
+    "source": "Project Gutenberg, Alice's Adventures in Wonderland, EPUB 3",
+    "url": "https://aleph.gutenberg.org/cache/epub/11/pg11-images-3.epub",
+    "sha256": "8920c32185106b53e7a87c101b7908193ce1ad00048ee77e0aa60f2fa2dbf4ae",
+    "format": "epub",
+    "expected": "RELEASED"
+  },
+  {
+    "source": "Standard Ebooks, Persuasion, source publication at commit 2fbac83",
+    "url": "https://codeload.github.com/standardebooks/jane-austen_persuasion/tar.gz/2fbac8327acc0e7dad4ae362f8b6ed6d1dcd69b5",
+    "sha256": "58d749339aad0003003b3936a5b76f30afecd2536dbd2d9fed26b0197b5d79ca",
+    "format": "standard-ebooks-src",
+    "expected": "RELEASED"
+  }
+]
