@@ -4,6 +4,12 @@
 .hypothesis
 .tools
 runs
-*.epub
+**/*.epub
+**/*.quarantined
+**/*.zip
+**/capabilities.json
+**/ledger.sqlite*
+.venv
+*.egg-info
 dist
 build

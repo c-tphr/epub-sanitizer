@@ -7,6 +7,9 @@ __pycache__/
 .tools/
 *.epub
 *.quarantined
+*.zip
+capabilities.json
+ledger.sqlite*
 runs/
 dist/
 build/
