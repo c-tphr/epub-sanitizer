@@ -3,13 +3,19 @@ import sys
 import atheris
 
 with atheris.instrument_imports():
+    from xml.etree import ElementTree
     from epubcdr.errors import Reject
     from epubcdr.zipgate import read_zip
     from epubcdr.xmlsafe import parse
-    from epubcdr.css import valid_declaration
+    from epubcdr.css import computed
     from epubcdr.ingest import ingest
     from epubcdr.package import package
     from epubcdr.gates import inspect_candidate
+
+CSS_DOCUMENT=ElementTree.fromstring(
+    '<html><body><section class="chapter"><p id="first">Text <em>sample</em>.</p>'
+    '<table><tbody><tr><td>Cell</td></tr></tbody></table></section></body></html>'
+)
 
 
 def target(kind,data):
@@ -17,8 +23,9 @@ def target(kind,data):
         if kind=="zip": read_zip(data)
         elif kind=="xml": parse(data)
         elif kind=="css":
-            prop,_,value=data.decode("utf-8","replace").partition(":")
-            valid_declaration(prop,value)
+            source=data.decode("utf-8","replace")
+            # Exercise complete sheets and isolated declaration lists on matching nodes.
+            computed(CSS_DOCUMENT,[source,"p {"+source+"}"],{})
         else:
             options={"profile":"device","embed_fonts":"none"}
             book,_=ingest(data,options)

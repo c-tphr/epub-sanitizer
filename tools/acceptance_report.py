@@ -1,5 +1,6 @@
 """Independently reconcile every supplied input with its A and B outputs and ledger."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -31,6 +32,11 @@ def collect(inventory,root):
                     raise ValueError("audit identity disagrees with inventory")
                 if not all(rec["gates"].get(f"G{i}") is True for i in range(1,10)):
                     raise ValueError("missing verification gate")
+                browser = rec["gates"]["browser"]
+                if set(browser.get("activity_engines", ())) != {"chromium", "webkit"}:
+                    raise ValueError("epub.js activity was not checked in both engines")
+                if set(browser["engines"]) != {"chromium", "webkit"} or browser["document_loads"] < 4:
+                    raise ValueError("missing browser document loads")
             if release["status"] not in ("REVIEW","RELEASED") or processing["status"]!="CANDIDATE":
                 raise ValueError("input did not reach publication")
             digest=sha(b/(name+".epub"))
@@ -48,11 +54,20 @@ def collect(inventory,root):
                          "output_sha256":digest,"bytes":(b/(name+".epub")).stat().st_size,
                          "text_retention_percent":processing["fidelity"]["character_retention"],
                          "G1_G9":"pass","browser_document_loads":gates["browser"]["document_loads"],
+                         "activity_engines":gates["browser"]["activity_engines"],
                          "browser_versions":gates["browser"]["engines"],"epubcheck":gates["epubcheck"],
                          "font_files":gates["font_files"]})
     if len(builds)!=1 or len({(x['profile'],x['input_sha256']) for x in rows})!=len(rows):
         raise ValueError("verification must use one build and unique book/profile pairs")
-    return {"build_sha256":builds.pop(),"books":len(inventory),"runs":len(rows),"results":rows}
+    return {
+        "build_sha256": builds.pop(),
+        "books": len(inventory),
+        "runs": len(rows),
+        "status_counts": dict(Counter(row["status"] for row in rows)),
+        "minimum_text_retention_percent": min(row["text_retention_percent"] for row in rows),
+        "runtime_B_browser_document_loads": sum(row["browser_document_loads"] for row in rows),
+        "results": rows,
+    }
 
 
 if __name__=="__main__":
