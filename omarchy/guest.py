@@ -1,7 +1,7 @@
 """Supervisor for a dedicated, offline Omarchy guest. Standard library only."""
 import argparse
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import fcntl
 import hashlib
 import json
@@ -27,6 +27,7 @@ PROFILES = ("device", "web-strict", "kindle")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 JOB = re.compile(r"[a-f0-9]{32}")
 PHASE_TIMEOUT = 6 * 3600
+MAX_AUDIT = 16_000_000
 DOCKER = ["docker", "--host", "unix:///var/run/docker.sock"]
 
 
@@ -240,7 +241,7 @@ def handoff(inventory, dirty, clean, code):
         stem = digest[:16]
         audit = stem + ".json"
         # A's audit stays opaque to the guest supervisor.
-        copy_regular(dirty / audit, clean / audit, 16_000_000)
+        copy_regular(dirty / audit, clean / audit, MAX_AUDIT)
         filename = stem + ".epub"
         try:
             candidates[digest] = copy_regular(dirty / filename, clean / filename, MAX_BOOK)
@@ -259,45 +260,54 @@ def verify_gates(gates):
             and gates["errors"] == gates["fatal_errors"] == 0, "release evidence disagrees")
 
 
+def ledger_records(verified, expected):
+    # B has stopped. Pin the regular file before opening SQLite and bound the result by the handoff.
+    volume = os.statvfs(verified)
+    with regular(verified / "ledger.sqlite", volume.f_blocks * volume.f_frsize) as source:
+        uri = f"file:/proc/self/fd/{source.fileno()}?mode=ro&immutable=1"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_AUDIT + 1024)
+            db.execute("PRAGMA trusted_schema=OFF")
+            records = Counter(hashlib.sha256(record.encode()).digest() for record, in
+                              db.execute("SELECT record FROM ledger LIMIT ?", (expected + 1,)))
+    require(len(records) == expected and all(n == 1 for n in records.values()),
+            "incomplete, duplicate or unexpected B ledger")
+    return records
+
+
 def publish_profile(inventory, candidates, verified, target, profile):
     target.mkdir(mode=0o700)
-    # Only B can create this ledger. A's SQLite database never crosses the boundary.
+    ledger = ledger_records(verified, len(candidates))
     rows = []
-    with sqlite3.connect((verified / "ledger.sqlite").as_uri() + "?mode=ro&immutable=1", uri=True) as db:
-        db.execute("PRAGMA trusted_schema=OFF")
-        ledger = Counter()
-        for (record,) in db.execute("SELECT record FROM ledger"):
-            ledger[hashlib.sha256(record.encode()).digest()] += 1
-        require(sum(ledger.values()) == len(candidates), "incomplete or unexpected B ledger")
-        for item in inventory:
-            source = item["input_sha256"]
-            row = {"input_sha256": source, "profile": profile}
-            rows.append(row)
-            if source not in candidates:
-                row["status"] = "NO_CANDIDATE"
-                continue
-            stem = source[:16]
-            with regular(verified / (stem + ".json"), 16_000_000) as f:
-                raw = f.read().removesuffix(b"\n")
-            require(ledger.pop(hashlib.sha256(raw).digest(), 0) == 1, "release audit differs from ledger")
-            audit = json.loads(raw)
-            status = audit["status"]
-            require(audit["runtime"] == "B" and audit["profile"] == profile and
-                    status in ("RELEASED", "REVIEW", "DEGRADED", "REFUSED"), "invalid B decision")
-            row["status"] = status
-            if status == "REFUSED":
-                require(audit["input_sha256"] == candidates[source], "refused candidate digest mismatch")
-                continue
-            # B may route an unusable A sidecar to REVIEW using the candidate digest.
-            identities = {source, candidates[source]} if status == "REVIEW" else {source}
-            require(audit["input_sha256"] in identities and
-                    audit["candidate_sha256"] == audit["output_sha256"] == candidates[source], "B identity mismatch")
-            verify_gates(audit["gates"])
-            if status in ("RELEASED", "REVIEW"):
-                filename = stem + ".epub"
-                digest = copy_regular(verified / filename, target / filename, MAX_BOOK)
-                require(digest == candidates[source], "release bytes differ")
-                row["output_sha256"] = digest
+    for item in inventory:
+        source = item["input_sha256"]
+        row = {"input_sha256": source, "profile": profile}
+        rows.append(row)
+        if source not in candidates:
+            row["status"] = "NO_CANDIDATE"
+            continue
+        stem = source[:16]
+        with regular(verified / (stem + ".json"), MAX_AUDIT) as f:
+            raw = f.read().removesuffix(b"\n")
+        require(ledger.pop(hashlib.sha256(raw).digest(), 0) == 1, "release audit differs from ledger")
+        audit = json.loads(raw)
+        status = audit["status"]
+        require(audit["runtime"] == "B" and audit["profile"] == profile and
+                status in ("RELEASED", "REVIEW", "DEGRADED", "REFUSED"), "invalid B decision")
+        row["status"] = status
+        if status == "REFUSED":
+            require(audit["input_sha256"] == candidates[source], "refused candidate digest mismatch")
+            continue
+        # B may route an unusable A sidecar to REVIEW using the candidate digest.
+        identities = {source, candidates[source]} if status == "REVIEW" else {source}
+        require(audit["input_sha256"] in identities and
+                audit["candidate_sha256"] == audit["output_sha256"] == candidates[source], "B identity mismatch")
+        verify_gates(audit["gates"])
+        if status in ("RELEASED", "REVIEW"):
+            filename = stem + ".epub"
+            digest = copy_regular(verified / filename, target / filename, MAX_BOOK)
+            require(digest == candidates[source], "release bytes differ")
+            row["output_sha256"] = digest
     sync_directory(target)
     return rows
 

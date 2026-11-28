@@ -167,6 +167,18 @@ class GuestTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "gate"):
             publish("nogate")
 
+    def test_ledger_rejects_links_and_extra_duplicate_rows(self):
+        path = self.inbox / "ledger.sqlite"
+        with sqlite3.connect(path) as db:
+            db.execute("CREATE TABLE ledger(record TEXT)")
+            db.executemany("INSERT INTO ledger VALUES (?)", [("first",), ("second",), ("first",)])
+        with self.assertRaisesRegex(ValueError, "B ledger"):
+            guest.ledger_records(self.inbox, 2)
+        path.rename(self.root / "other.sqlite")
+        path.symlink_to(self.root / "other.sqlite")
+        with self.assertRaises(OSError):
+            guest.ledger_records(self.inbox, 2)
+
     def test_timed_out_container_is_removed(self):
         import subprocess
         real_popen = subprocess.Popen

@@ -4,9 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sqlite3
 
-from omarchy.guest import MAX_BOOK, PROFILES, regular, verify_gates
+from omarchy.guest import MAX_AUDIT, MAX_BOOK, PROFILES, ledger_records, regular, verify_gates
 
 
 def index(rows):
@@ -43,17 +42,13 @@ def verify(reference, jobs):
             base = job / profile
             b = base / "sanitized"
             # The dirty runtime's SQLite and JSON files are never parsed by this utility.
-            with sqlite3.connect((b / "ledger.sqlite").as_uri() + "?mode=ro&immutable=1", uri=True) as db:
-                db.execute("PRAGMA trusted_schema=OFF")
-                ledger = {r[0].encode() for r in db.execute("SELECT record FROM ledger")}
-            if len(ledger) != len(books):
-                raise ValueError("incomplete B ledger")
+            ledger = ledger_records(b, len(books))
             for book in books:
                 digest = expected[book, profile]
                 name = book[:16]
-                with regular(b / (name + ".json"), 16_000_000) as f:
+                with regular(b / (name + ".json"), MAX_AUDIT) as f:
                     raw = f.read().removesuffix(b"\n")
-                if raw not in ledger:
+                if not ledger.pop(hashlib.sha256(raw).digest(), 0):
                     raise ValueError("B audit missing from ledger")
                 row = json.loads(raw)
                 if (row["build_sha256"] != reference["build_sha256"] or row["runtime"] != "B" or
