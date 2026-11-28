@@ -33,6 +33,18 @@ sudo bash omarchy/install.sh "$image"
 
 Take the clean recovery snapshot with the guest powered off. Disconnect the virtual NIC before processing. Disable host folders, clipboard sharing, drag-and-drop, and automatic mounting. Use the guest's text console with the desktop session stopped so thumbnailers, indexers and readers never inspect the incoming books. Keep the checkout, Docker daemon, service files, and image-ID configuration under administrator control.
 
+## Convert EPUBs in Downloads
+
+After building `epubcdr:omarchy`, disconnect the VM’s virtual network adapter. From the repository in the guest, run this command as your usual user:
+
+```sh
+python -I omarchy/convert.py "$HOME/Downloads"
+```
+
+It reads loose `.epub` files in that folder, one book at a time. Each book goes through the same offline probe, intake, A, B, ledger and publication checks as the batch service. The default is the `device` profile. Add `--profile kindle` or `--profile web-strict` for those destinations. The command prompts for sudo to use the local Docker image and create bounded temporary guest filesystems. Its working files and audits are temporary. Only RELEASED copies go into `Downloads/Sanitized EPUBs/`, under their original filenames. A subsequent run creates a new output directory.
+
+The personal folder and outputs are opened by your normal user. The privileged worker receives one already-open input stream. The containers see that staged book and its job files. This workflow needs the built image and checkout. The persistent service installation, work disk and export disk apply to the longer batch workflow below.
+
 ## First test with a generated book
 
 On a newly provisioned VM, disconnect its virtual network adapter and stop the desktop session. From the checkout, run:

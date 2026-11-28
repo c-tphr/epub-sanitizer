@@ -1,5 +1,4 @@
 """Run one generated book through the installed supervisor, using temporary guest volumes."""
-from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -8,6 +7,9 @@ import subprocess
 import sys
 import tempfile
 from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from volumes import volume
 
 SUPERVISOR = Path("/usr/local/lib/epubcdr-vm/guest.py")
 PROFILES = {"device", "web-strict", "kindle"}
@@ -34,19 +36,6 @@ def example(path):
           <head><title>Chapter</title></head><body><h1>Chapter</h1>
           <p>A generated book for the offline guest verification.</p></body></html>""")
     path.chmod(0o644)
-
-
-@contextmanager
-def volume(path, options):
-    path.mkdir(mode=0o700)
-    try:
-        subprocess.run(["mount", "-t", "tmpfs", "-o", "nodev,nosuid,noexec," + options, "tmpfs", path], check=True)
-        try:
-            yield path
-        finally:
-            subprocess.run(["umount", path], check=True)
-    finally:
-        path.rmdir()
 
 
 def sha(path):

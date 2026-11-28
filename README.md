@@ -6,7 +6,7 @@ EPUB CDR reconstructs EPUB 2 and EPUB 3 inputs as static EPUB 3.3 publications. 
 
 ## Omarchy guest
 
-The dedicated x86-64 guest launcher runs intake, reconstruction, verification and export inside one VM boot. [Installation and qualification](omarchy/README.md) · [First test with a generated EPUB](omarchy/README.md#first-test-with-a-generated-book)
+The dedicated x86-64 guest launcher runs intake, reconstruction, verification and export inside one VM boot. [Convert EPUBs in Downloads](omarchy/README.md#convert-epubs-in-downloads) · [Installation and qualification](omarchy/README.md) · [First test with a generated EPUB](omarchy/README.md#first-test-with-a-generated-book)
 
 ## Local batch
 
