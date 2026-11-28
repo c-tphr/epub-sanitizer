@@ -17,6 +17,15 @@ image=$(sudo docker image inspect --format '{{.Id}}' epubcdr:omarchy)
 sudo bash omarchy/install.sh "$image"
 ```
 
+For the runtime archive used in verification, copy the archive into the empty guest and run these commands there. The checksum covers the compressed archive. Docker checks the content-addressed layers during import.
+
+```sh
+echo '43f9d5e34a602b59951aaf27bdd43f8c537fe52a82a6edbcd8dfb2c9bfab3712  runtime.tar.gz' | sha256sum --check &&
+sudo docker load --input runtime.tar.gz &&
+image=$(sudo docker image inspect --format '{{.Id}}' epubcdr:local) &&
+sudo bash omarchy/install.sh "$image"
+```
+
 Take the clean recovery snapshot with the guest powered off. Disconnect the virtual NIC before processing. Disable host folders, clipboard sharing, drag-and-drop, and automatic mounting. Use the guest's text console with the desktop session stopped so thumbnailers, indexers and readers never inspect the incoming books. Keep the checkout, Docker daemon, service files, and image-ID configuration under administrator control.
 
 ## Mount storage
@@ -73,9 +82,10 @@ For sample acceptance, run two new jobs from the 13-book input medium. Give the 
 
 ```sh
 sudo python -m tools.verify_omarchy /private/reference/verification.json \
-    /var/lib/epubcdr-vm/FIRST_JOB_ID /var/lib/epubcdr-vm/SECOND_JOB_ID
+    /var/lib/epubcdr-vm/FIRST_JOB_ID /var/lib/epubcdr-vm/SECOND_JOB_ID \
+    --export /mnt/epubcdr-export/epubcdr-SECOND_JOB_ID
 ```
 
-The comparison requires 78 released book/profile outputs, the same image in both jobs, the original pipeline build fingerprint, the original SHA-256 values, all B gates and both B ledgers. It checks each handoff file and the actual published bytes. Originals, candidate databases and private reference reports belong outside Git. Repeat qualification after changing the kernel, Docker Engine, supervisor or runtime image.
+The comparison requires 78 released book/profile outputs, the same image in both jobs, the original pipeline build fingerprint, the original SHA-256 values, all B gates and both B ledgers. It checks each handoff file and the actual published bytes. Run the command with the export volume mounted to verify its manifest, exact file set and 39 file hashes. Omit `--export` for an initial check before attaching the volume. Originals, candidate databases and private reference reports belong outside Git. Repeat qualification after changing the kernel, Docker Engine, supervisor or runtime image.
 
 [Omarchy test results and tested configurations](VALIDATION.md)

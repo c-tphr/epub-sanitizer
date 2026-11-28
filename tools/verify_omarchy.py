@@ -19,19 +19,40 @@ def index(rows):
     return table
 
 
-def verify(reference, jobs):
+def verify_export(directory, manifest):
+    expected = index(manifest["results"])
+    if directory.is_symlink() or directory.name != "epubcdr-" + manifest["job"]:
+        raise ValueError("export directory differs from the selected job")
+    with regular(directory / "manifest.json", 24_000_000) as exported:
+        if json.load(exported) != manifest:
+            raise ValueError("export manifest differs from the selected job")
+    if {p.name for p in directory.iterdir()} != {"manifest.json", *PROFILES}:
+        raise ValueError("unexpected export contents")
+    for profile in PROFILES:
+        folder = directory / profile
+        files = {book[:16] + ".epub": digest for (book, p), digest in expected.items() if p == profile}
+        if folder.is_symlink() or {p.name for p in folder.iterdir()} != set(files):
+            raise ValueError("export file set differs from the selected job")
+        for name, digest in files.items():
+            with regular(folder / name, MAX_BOOK) as epub:
+                if hashlib.file_digest(epub, "sha256").hexdigest() != digest:
+                    raise ValueError("exported file differs from reference")
+    return len(expected)
+
+
+def verify(reference, jobs, export=None):
     expected = index(reference["results"])
     books = {book for book, profile in expected}
     if len(expected) != 39 or len(books) != 13 or reference["books"] != 13:
         raise ValueError("expected the 13-book, three-profile private reference")
-    seen = set()
+    manifests = {}
     images = set()
     for job in jobs:
         job = job.resolve(strict=True)
         manifest = json.loads((job / "release/manifest.json").read_text())
-        if manifest["job"] != job.name or job.name in seen:
+        if manifest["job"] != job.name or job.name in manifests:
             raise ValueError("expected different job IDs")
-        seen.add(job.name)
+        manifests[job.name] = manifest
         images.add(manifest["image"])
         if index(manifest["results"]) != expected:
             raise ValueError("guest manifest differs from reference")
@@ -60,15 +81,22 @@ def verify(reference, jobs):
                     with regular(directory / (name + ".epub"), MAX_BOOK) as f:
                         if hashlib.file_digest(f, "sha256").hexdigest() != digest:
                             raise ValueError("publication differs from reference")
-    if len(seen) != 2 or len(images) != 1:
+    if len(manifests) != 2 or len(images) != 1:
         raise ValueError("two jobs must use the same image")
-    return {"independent_jobs": 2, "books": 13, "released_per_job": 39, "reference_digests_matched": 78,
-            "image": images.pop()}
+    result = {"independent_jobs": 2, "books": 13, "released_per_job": 39, "reference_digests_matched": 78,
+              "image": images.pop()}
+    if export is not None:
+        job_id = export.name.removeprefix("epubcdr-")
+        if job_id not in manifests:
+            raise ValueError("export does not belong to either verified job")
+        result["exported_files_verified"] = verify_export(export, manifests[job_id])
+    return result
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("reference", type=Path)
     p.add_argument("jobs", type=Path, nargs=2)
+    p.add_argument("--export", type=Path, help="also rehash a completed export from either job")
     args = p.parse_args()
-    print(json.dumps(verify(json.loads(args.reference.read_text()), args.jobs)))
+    print(json.dumps(verify(json.loads(args.reference.read_text()), args.jobs, args.export)))

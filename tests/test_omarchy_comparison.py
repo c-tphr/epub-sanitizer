@@ -1,6 +1,7 @@
 """The reference check must observe both jobs' files and B decisions."""
 import hashlib
 import json
+import shutil
 import sqlite3
 
 import pytest
@@ -41,6 +42,17 @@ def test_two_jobs_and_reference_digest_are_independently_checked(tmp_path):
                     for folder in (base / "handoff", clean, release / profile):
                         (folder / (stem + ".epub")).write_bytes(data)
     assert verify(reference, jobs)["reference_digests_matched"] == 78
+    export = tmp_path / ("epubcdr-" + jobs[1].name)
+    shutil.copytree(jobs[1] / "release", export)
+    assert verify(reference, jobs, export)["exported_files_verified"] == 39
+    extra = export / "kindle/extra.epub"
+    extra.touch()
+    with pytest.raises(ValueError, match="export file set"):
+        verify(reference, jobs, export)
+    extra.unlink()
+    (export / "kindle" / (books[0][:16] + ".epub")).write_bytes(b"damaged")
+    with pytest.raises(ValueError, match="exported file differs"):
+        verify(reference, jobs, export)
     with pytest.raises(ValueError, match="different job IDs"):
         verify(reference, [jobs[0], jobs[0]])
     (jobs[1] / "release/device" / (books[0][:16] + ".epub")).write_bytes(b"changed")
