@@ -63,6 +63,8 @@ sudo umount /mnt/epubcdr-export
 
 Each export contains profile directories with hash-named EPUBs and a manifest containing B's status and SHA-256. RELEASED and REVIEW are exportable. The manifest retains the REVIEW designation. DEGRADED and REFUSED books remain in the private work area. NO_CANDIDATE means A produced an audit without a candidate. Its original disposition is in the private A audit. Batch completion records those outcomes even for a mixed collection. The 13-book qualification requires every result to be RELEASED.
 
+A worker timeout or validator crash fails sample acceptance. A can label a timed-out book `QUARANTINED` in its private audit. Preserve the original and the reason code for a rerun. Classifying the source as malicious requires separate evidence.
+
 A system or verification error leaves the job without a completed release directory. Retrying starts a new job with fresh containers. Earlier completed jobs remain addressable by their own IDs. Inspect the journal and retain incomplete job files for diagnosis. If the guest kernel or daemon may have been compromised, stop the guest and recover from the clean snapshot before trusting another release.
 
 ## Runtime boundaries
