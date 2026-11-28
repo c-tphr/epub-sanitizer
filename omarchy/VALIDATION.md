@@ -19,6 +19,8 @@ The original runtime archive had SHA-256 `43f9d5e34a602b59951aaf27bdd43f8c537fe5
 
 During the first device-profile sample with QEMU's `max` CPU model, the pinned JVM crashed while executing compiled Saxon code in EPUBCheck. The job produced no release. Two single-vCPU diagnostic runs on a previously accepted EPUB reached the 120-second validator deadline with the JVM still running. Switching the emulated CPU model to `Haswell-v4` allowed the unmodified JVM to validate two previously accepted EPUBs within the original deadline. The earlier sample acceptance result is recorded in the [original validation report](../VALIDATION.md).
 
+On a fresh stock-guest run using QEMU 10.0.13 with that CPU model, 63 core tests, four subtests, 12 supervisor tests and 100,000 generated trees passed. The live sample batch again encountered a JVM SIGSEGV. The first book received `GATE_EPUBCHECK`. The next book exceeded the worker deadline and A recorded `WORKER_TIMEOUT` under its private `QUARANTINED` status. Both originals had previously passed the pinned pipeline. Both outcomes fail sample acceptance. The job was stopped after confirming the JVM had crashed, its records were retained, and it published zero EPUBs.
+
 ## Second guest configuration
 
 The same Omarchy installation and pinned runtime also booted with a User-Mode Linux kernel built from the Omarchy 7.2.15-1 source and distribution patches. This guest ran the 63 core tests, four subtests, all 12 supervisor tests and the 100,000-tree campaign. It had one vCPU, 8 GiB RAM, a separate 8 GiB work volume and no virtual network adapter.
