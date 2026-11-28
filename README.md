@@ -4,6 +4,10 @@ EPUB CDR reconstructs EPUB 2 and EPUB 3 inputs as static EPUB 3.3 publications. 
 
 [Sample acceptance results and reader checks](VALIDATION.md)
 
+## Omarchy guest
+
+The dedicated x86-64 guest launcher runs intake, reconstruction, verification and export inside one VM boot. [Convert EPUBs in Downloads](omarchy/README.md#convert-epubs-in-downloads) · [Installation and qualification](omarchy/README.md) · [First test with a generated EPUB](omarchy/README.md#first-test-with-a-generated-book)
+
 ## Local batch
 
 Use Linux x86-64 with Docker, space for two runtime filesystems, and a private directory for the book collection. Build from this checkout. The build fetches the pinned browser image, Python wheels, fonts, EPUBCheck, epub.js and renderer. Book processing runs offline.

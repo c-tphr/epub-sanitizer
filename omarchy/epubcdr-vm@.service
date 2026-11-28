@@ -1,0 +1,25 @@
+[Unit]
+Description=Offline EPUB CDR guest job (%i)
+Requires=docker.service
+After=docker.service
+RequiresMountsFor=/var/lib/epubcdr-vm
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python -I /usr/local/lib/epubcdr-vm/service.py %i
+ExecStopPost=/usr/bin/python -I /usr/local/lib/epubcdr-vm/guest.py cleanup
+TimeoutStartSec=infinity
+TimeoutStopSec=90
+UMask=0077
+IPAddressDeny=any
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/epubcdr-vm
+ReadWritePaths=-/mnt/epubcdr-export
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
