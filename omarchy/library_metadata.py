@@ -41,6 +41,15 @@ def record(el, refs):
 
 def tidy_metadata(md):
     changes = Counter()
+    examples = []
+
+    def note(field, before, after):
+        changes[field] += 1
+        if len(examples) < 12:
+            def excerpt(value):
+                return value[:157] + "…" if len(value) > 160 else value
+            examples.append([field, excerpt(before), None if after is None else excerpt(after)])
+
     for el in md:
         key = etree.QName(el).localname
         field = el.get("property") if el.tag == f"{{{OPF}}}meta" else key
@@ -52,7 +61,7 @@ def tidy_metadata(md):
                 if not cleaned:
                     raise ValueError("library field would become empty")
                 el.text = cleaned
-                changes[field] += 1
+                note(field, original, cleaned)
     refs = references(md)
     seen = set()
     library_tags = {f"{{{DC}}}{key}" for key in LIBRARY}
@@ -65,9 +74,9 @@ def tidy_metadata(md):
             for ref in refs.get("#" + el.get("id", ""), []):
                 md.remove(ref)
             md.remove(el)
-            changes["duplicate " + etree.QName(el).localname] += 1
+            note("duplicate " + etree.QName(el).localname, el.text or "", None)
         seen.add(key)
-    return dict(changes)
+    return dict(changes), examples
 
 
 def framed_hash(items):
@@ -89,7 +98,7 @@ def describe(raw, prepare=False):
     uid = md.find(f"{{{DC}}}identifier[@id='uid']")
     if uid is None or not re.fullmatch(r"urn:uuid:[a-f0-9-]{36}", uid.text or ""):
         raise ValueError("missing generated publication identifier")
-    changes = tidy_metadata(md)
+    changes, examples = tidy_metadata(md)
     if prepare:
         if not changes:
             return raw
@@ -123,7 +132,7 @@ def describe(raw, prepare=False):
     ncx_title.text = ""
     entries[PACKAGE] = etree.tostring(opf, method="c14n")
     entries[TOC] = etree.tostring(ncx, method="c14n")
-    return {"title": title, "authors": list(dict.fromkeys(authors))[:32], "changes": changes,
+    return {"title": title, "authors": list(dict.fromkeys(authors))[:32], "changes": changes, "examples": examples,
             "input": hashlib.sha256(raw).hexdigest(), "metadata": metadata_hash,
             "content": framed_hash(sorted(entries.items()))}
 

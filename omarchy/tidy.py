@@ -186,6 +186,11 @@ def process(folder, apply, profile):
             changes = infos[name]["changes"]
             note = ", ".join(f"{k} ({v})" for k, v in sorted(changes.items()))
             print(f"{name!r} → {new_name!r}  [{note or 'metadata already tidy'}]", flush=True)
+            for field, before, after in infos[name]["examples"]:
+                if after is None:
+                    print(f"  Remove {field} {before!r}")
+                else:
+                    print(f"  {field} {before!r} → {after!r}")
             if changes or new_name != name:
                 pending.append(name)
         if apply and pending:

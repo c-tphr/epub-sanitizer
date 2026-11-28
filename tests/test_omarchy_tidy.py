@@ -27,6 +27,7 @@ class LibraryTest(unittest.TestCase):
         initial = metadata.describe(before)
         self.assertEqual(initial["changes"], {"duplicate creator": 1})
         self.assertEqual(initial["authors"], ["Alex Green"])
+        self.assertEqual(initial["examples"], [["duplicate creator", "Alex Green", None]])
         interim = metadata.describe(before, prepare=True)
         book, _ = ingest.ingest(interim, OPTIONS)
         rebuilt, _ = package.package(book, OPTIONS)
