@@ -10,7 +10,6 @@ Enable Intel VT-x or AMD-V and use the hypervisor's hardware-assisted x86-64 mod
 
 1. While the VM is empty, provision the Omarchy guest, Docker Engine with cgroup v2 controllers, and the reviewed checkout. Use an administrator account for Docker. The intake operator only needs the fixed systemd operations below. Docker group membership grants control over the guest.
 2. If provisioning a minimal Omarchy guest, install the distribution packages for Docker Engine, Buildx and Python using the normal Arch update procedure. Build the pinned pipeline image in the guest, or import a previously reviewed image using `docker load`. Record the full image ID alongside the checkout commit. The service uses this ID and runs Docker with `--pull=never`.
-3. Install the supervisor and qualify its image. Prepare the work filesystem as described below before starting qualification.
 
 ```sh
 sudo pacman -Syu --needed git docker docker-buildx python
@@ -18,6 +17,27 @@ git clone --branch omarchy-vm --single-branch https://github.com/c-tphr/epub-san
 cd epub-sanitizer
 sudo systemctl enable --now docker
 sudo docker build -t epubcdr:omarchy .
+```
+
+Take the clean recovery snapshot with the guest powered off. Disconnect the virtual NIC before processing. Disable host folders, clipboard sharing, drag-and-drop, and automatic mounting. Use the guest's text console with the desktop session stopped so thumbnailers, indexers and readers never inspect the incoming books. Keep the checkout, Docker daemon, service files, and image-ID configuration under administrator control.
+
+## Convert EPUBs in Downloads
+
+After building `epubcdr:omarchy`, disconnect the VM’s virtual network adapter. If the books are in the host’s Downloads folder, transfer the EPUBs into the guest first. Run this command from the checkout as your usual guest user:
+
+```sh
+python -I omarchy/convert.py "$HOME/Downloads"
+```
+
+It reads loose `.epub` files in that folder, one book at a time. Each book goes through the same offline probe, intake, A, B, ledger and publication checks as the batch service. The default is the `device` profile. Add `--profile kindle` or `--profile web-strict` for those destinations. The command prompts for sudo to use the local Docker image and create bounded temporary guest filesystems. Its working files and audits are temporary. Only RELEASED copies go into `Downloads/Sanitized EPUBs/`, under their original filenames. A subsequent run creates a new output directory.
+
+The personal folder and outputs are opened by your normal user. The privileged worker receives one already-open input stream. The containers see that staged book and its job files. This workflow needs the built image and checkout. The persistent service installation, work disk and export disk apply to the longer batch workflow below.
+
+## Install the persistent batch service
+
+For jobs with retained audits and removable exports, install the systemd supervisor after the image build:
+
+```sh
 image=$(sudo docker image inspect --format '{{.Id}}' epubcdr:omarchy)
 sudo bash omarchy/install.sh "$image"
 ```
@@ -30,20 +50,6 @@ sudo docker load --input runtime.tar.gz &&
 image=$(sudo docker image inspect --format '{{.Id}}' epubcdr:local) &&
 sudo bash omarchy/install.sh "$image"
 ```
-
-Take the clean recovery snapshot with the guest powered off. Disconnect the virtual NIC before processing. Disable host folders, clipboard sharing, drag-and-drop, and automatic mounting. Use the guest's text console with the desktop session stopped so thumbnailers, indexers and readers never inspect the incoming books. Keep the checkout, Docker daemon, service files, and image-ID configuration under administrator control.
-
-## Convert EPUBs in Downloads
-
-After building `epubcdr:omarchy`, disconnect the VM’s virtual network adapter. From the repository in the guest, run this command as your usual user:
-
-```sh
-python -I omarchy/convert.py "$HOME/Downloads"
-```
-
-It reads loose `.epub` files in that folder, one book at a time. Each book goes through the same offline probe, intake, A, B, ledger and publication checks as the batch service. The default is the `device` profile. Add `--profile kindle` or `--profile web-strict` for those destinations. The command prompts for sudo to use the local Docker image and create bounded temporary guest filesystems. Its working files and audits are temporary. Only RELEASED copies go into `Downloads/Sanitized EPUBs/`, under their original filenames. A subsequent run creates a new output directory.
-
-The personal folder and outputs are opened by your normal user. The privileged worker receives one already-open input stream. The containers see that staged book and its job files. This workflow needs the built image and checkout. The persistent service installation, work disk and export disk apply to the longer batch workflow below.
 
 ## First test with a generated book
 
