@@ -77,7 +77,8 @@ class GuestTest(unittest.TestCase):
         for phase in ("A", "B", "intake"):
             argv = guest.docker_args(self.image, "job", phase, self.inbox,
                                      self.inputs if phase != "intake" else None)
-            for required in ("--network=none", "--read-only", "--pull=never", "--memory=6g", "--cpus=2",
+            for required in ("--network=none", "--read-only", "--pull=never", "--memory=6g",
+                             f"--cpus={min(2, len(os.sched_getaffinity(0)))}",
                              "--pids-limit=512", "--ulimit=core=0:0", "--security-opt=no-new-privileges"):
                 self.assertIn(required, argv)
             mounts = [argv[i+1] for i, arg in enumerate(argv) if arg == "--mount"]
@@ -88,6 +89,8 @@ class GuestTest(unittest.TestCase):
                 self.assertTrue(all(m.endswith(",readonly") for m in mounts))
         with self.assertRaises(ValueError):
             guest.docker_args("mutable:tag", "job", "A", self.inbox)
+        with patch.object(os, "sched_getaffinity", return_value={0}):
+            self.assertIn("--cpus=1", guest.docker_args(self.image, "job", "probe", self.inbox))
 
     def test_guest_rejects_a_connected_network_cable(self):
         net = self.directory("net")

@@ -159,9 +159,10 @@ def bind(source, target, readonly=True):
 
 def docker_args(image, name, phase, incoming, outgoing=None, profile=None):
     require(re.fullmatch(r"sha256:[0-9a-f]{64}", image), "image must be pinned by local image ID")
+    cpus = min(2, len(os.sched_getaffinity(0)))
     args = [*DOCKER, "run", "--rm", "--pull=never", "--name", name, "--network=none",
             "--read-only", "--log-driver=none", "--cap-drop=ALL", "--security-opt=no-new-privileges",
-            "--memory=6g", "--memory-swap=6g", "--cpus=2", "--pids-limit=512", "--ulimit=core=0:0", "--shm-size=512m",
+            "--memory=6g", "--memory-swap=6g", f"--cpus={cpus}", "--pids-limit=512", "--ulimit=core=0:0", "--shm-size=512m",
             "--tmpfs", "/tmp:rw,nosuid,nodev,size=3g,mode=1777",
             *bind(CODE, "/opt/guest"), *bind(incoming, "/incoming")]
     if phase == "intake":

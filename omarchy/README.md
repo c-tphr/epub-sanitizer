@@ -65,7 +65,7 @@ A system or verification error leaves the job without a completed release direct
 
 The supervisor confirms container removal before handing data to the next phase. It checks lengths, file types and link counts when copying the handoff. A's SQLite files stay private. Publication requires matching B ledger/audit records, matching candidate and release bytes, and evidence for all nine gates. The service calls the guest's local Docker socket. Intake, A and B receive no socket, display session, host home or writable code mount.
 
-Containers have a read-only root, no external network, 6 GiB of memory, two CPUs, 512 PIDs and a 3 GiB temporary filesystem. The launcher inspects the actual controller files inside the container. Each job first exercises containment, MathML rendering and fixed-layout rendering on generated content. Qualification also runs the full image test suite, supervisor regressions and the 100,000-tree output campaign. Keep networking disconnected while running the service. The supervisor checks the guest's link state before intake, before A and B, and before publication. Its systemd service permits only Unix sockets and denies IP traffic.
+Containers have a read-only root, no external network, 6 GiB of memory, zero swap, up to two CPUs, 512 PIDs and a 3 GiB temporary filesystem. The launcher inspects the actual controller files inside the container. Each job first exercises containment, MathML rendering and fixed-layout rendering on generated content. Qualification also runs the full image test suite, supervisor regressions and the 100,000-tree output campaign. Keep networking disconnected while running the service. The supervisor checks the guest's link state before intake, before A and B, and before publication. Its systemd service permits only Unix sockets and denies IP traffic.
 
 ## Verify a deployment
 
@@ -77,3 +77,5 @@ sudo python -m tools.verify_omarchy /private/reference/verification.json \
 ```
 
 The comparison requires 78 released book/profile outputs, the same image in both jobs, the original pipeline build fingerprint, the original SHA-256 values, all B gates and both B ledgers. It checks each handoff file and the actual published bytes. Originals, candidate databases and private reference reports belong outside Git. Repeat qualification after changing the kernel, Docker Engine, supervisor or runtime image.
+
+[Omarchy test results and tested configurations](VALIDATION.md)
