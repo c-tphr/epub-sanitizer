@@ -13,6 +13,9 @@ Enable Intel VT-x or AMD-V and use the hypervisor's hardware-assisted x86-64 mod
 3. Install the supervisor and qualify its image. Prepare the work filesystem as described below before starting qualification.
 
 ```sh
+sudo pacman -Syu --needed git docker docker-buildx python
+git clone --branch omarchy-vm --single-branch https://github.com/c-tphr/epub-sanitizer.git
+cd epub-sanitizer
 sudo systemctl enable --now docker
 sudo docker build -t epubcdr:omarchy .
 image=$(sudo docker image inspect --format '{{.Id}}' epubcdr:omarchy)
@@ -29,6 +32,16 @@ sudo bash omarchy/install.sh "$image"
 ```
 
 Take the clean recovery snapshot with the guest powered off. Disconnect the virtual NIC before processing. Disable host folders, clipboard sharing, drag-and-drop, and automatic mounting. Use the guest's text console with the desktop session stopped so thumbnailers, indexers and readers never inspect the incoming books. Keep the checkout, Docker daemon, service files, and image-ID configuration under administrator control.
+
+## First test with a generated book
+
+On a newly provisioned VM, disconnect its virtual network adapter and stop the desktop session. From the checkout, run:
+
+```sh
+sudo python -I omarchy/smoke.py
+```
+
+This command creates a one-chapter EPUB and runs the installed supervisor with its pinned image, fresh A and B containers, and all three profiles. It mounts three temporary guest filesystems under a new directory in `/run`. It opens the export filesystem after publication, rehashes all three exported EPUBs and removes the temporary filesystems on exit. A successful run ends with `PASS: 3 profiles released, 3 exported EPUBs rehashed.` It needs no private samples, reference report or preformatted data disks. For sample acceptance, continue with the persistent volumes below.
 
 ## Mount storage
 
