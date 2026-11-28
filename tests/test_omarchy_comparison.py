@@ -21,7 +21,8 @@ def test_two_jobs_and_reference_digest_are_independently_checked(tmp_path):
         release = job / "release"
         release.mkdir(parents=True)
         (job / "inventory.json").write_text(json.dumps([{"input_sha256": book} for book in books]))
-        (release / "manifest.json").write_text(json.dumps({"job": job.name, "image": "image", "results": rows}))
+        (release / "manifest.json").write_text(json.dumps({"job": job.name, "image": "sha256:" + "a" * 64,
+                                                          "results": rows}))
         for profile in PROFILES:
             base = job / profile
             clean = base / "sanitized"

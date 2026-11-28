@@ -50,8 +50,10 @@ def verify(reference, jobs, export=None):
     for job in jobs:
         job = job.resolve(strict=True)
         manifest = json.loads((job / "release/manifest.json").read_text())
-        if manifest["job"] != job.name or job.name in manifests:
+        if manifest["job"] != job.name or not re.fullmatch("[0-9a-f]{32}", job.name) or job.name in manifests:
             raise ValueError("expected different job IDs")
+        if not re.fullmatch("sha256:[0-9a-f]{64}", manifest["image"]):
+            raise ValueError("expected a pinned image ID")
         manifests[job.name] = manifest
         images.add(manifest["image"])
         if index(manifest["results"]) != expected:
