@@ -161,7 +161,7 @@ def docker_args(image, name, phase, incoming, outgoing=None, profile=None):
     require(re.fullmatch(r"sha256:[0-9a-f]{64}", image), "image must be pinned by local image ID")
     args = [*DOCKER, "run", "--rm", "--pull=never", "--name", name, "--network=none",
             "--read-only", "--log-driver=none", "--cap-drop=ALL", "--security-opt=no-new-privileges",
-            "--memory=6g", "--memory-swap=6g", "--cpus=2", "--pids-limit=512", "--shm-size=512m",
+            "--memory=6g", "--memory-swap=6g", "--cpus=2", "--pids-limit=512", "--ulimit=core=0:0", "--shm-size=512m",
             "--tmpfs", "/tmp:rw,nosuid,nodev,size=3g,mode=1777",
             *bind(CODE, "/opt/guest"), *bind(incoming, "/incoming")]
     if phase == "intake":
@@ -311,6 +311,7 @@ def run(state, image, inbox, profiles):
     inputs = job / "inputs"
     inputs.mkdir(mode=0o700)
     execute(state, image, "probe", inputs)
+    guest_offline()
     inventory, _ = execute(state, image, "intake", inbox, into=inputs)
     save(job / "inventory.json", inventory)
     release = job / ".pending"
@@ -397,6 +398,7 @@ def main():
         room(args.state)
         image = args.image_file.read_text().strip()
         if args.action == "qualify":
+            guest_offline()
             with tempfile.TemporaryDirectory(dir=args.state) as tmp:
                 execute(args.state, image, "qualify", Path(tmp))
         else:

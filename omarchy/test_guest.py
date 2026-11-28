@@ -78,7 +78,7 @@ class GuestTest(unittest.TestCase):
             argv = guest.docker_args(self.image, "job", phase, self.inbox,
                                      self.inputs if phase != "intake" else None)
             for required in ("--network=none", "--read-only", "--pull=never", "--memory=6g", "--cpus=2",
-                             "--pids-limit=512", "--security-opt=no-new-privileges"):
+                             "--pids-limit=512", "--ulimit=core=0:0", "--security-opt=no-new-privileges"):
                 self.assertIn(required, argv)
             mounts = [argv[i+1] for i, arg in enumerate(argv) if arg == "--mount"]
             self.assertIn(f"type=bind,src={self.inbox},dst=/incoming,readonly", mounts)
@@ -100,6 +100,14 @@ class GuestTest(unittest.TestCase):
             guest.guest_offline(net)
         (device / "carrier").write_text("0")
         guest.guest_offline(net)
+
+    def test_cable_reconnected_during_probe_stops_intake(self):
+        with tempfile.TemporaryDirectory(dir="/dev/shm") as tmp, patch.object(guest, "mountpoint"), \
+                patch.object(guest, "guest_offline", side_effect=[None, ValueError("reconnected")]), \
+                patch.object(guest, "execute") as execute:
+            with self.assertRaisesRegex(ValueError, "reconnected"):
+                guest.run(self.root, self.image, Path(tmp), ["device"])
+        self.assertEqual([call.args[2] for call in execute.call_args_list], ["probe"])
 
     def test_incomplete_job_and_full_destination_do_not_publish(self):
         job_id = "f" * 32

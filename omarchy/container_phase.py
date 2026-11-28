@@ -13,11 +13,12 @@ def preflight():
     root = Path("/sys/fs/cgroup")
     try:
         memory = int((root / "memory.max").read_text())
+        swap = int((root / "memory.swap.max").read_text())
         quota, period = map(int, (root / "cpu.max").read_text().split())
         pids = int((root / "pids.max").read_text())
     except (OSError, ValueError) as exc:
         raise RuntimeError("finite cgroup v2 memory, CPU and PID limits are required") from exc
-    if not (0 < memory <= MEMORY and 0 < quota <= CPUS * period and 0 < pids <= PIDS):
+    if not (0 < memory <= MEMORY and swap == 0 and 0 < quota <= CPUS * period and 0 < pids <= PIDS):
         raise RuntimeError("required cgroup limits are not enforced")
     if set(os.listdir("/sys/class/net")) != {"lo"}:
         raise RuntimeError("container has a non-loopback interface")
