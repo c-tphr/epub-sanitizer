@@ -127,6 +127,21 @@ def room(path):
     require(shutil.disk_usage(path).free >= 512 * 1024**2, "less than 512 MiB of work space remains")
 
 
+def check_work_volume(state):
+    mountpoint(state, False)
+    require(state.stat().st_mode & 0o077 == 0 and state.stat().st_uid == os.geteuid(),
+            "work volume must be privately owned by the supervisor")
+    # Linux can identify a Btrfs subvolume as a mount point even when it shares
+    # the OS volume's unbounded pool. Compare the backing filesystem identities.
+    def source(path):
+        value = subprocess.check_output(["findmnt", "-n", "-o", "SOURCE", "-T", str(path)], text=True).strip()
+        return os.path.realpath(value.split("[", 1)[0])
+    work = source(state)
+    for reserved in (Path("/"), Path("/var/lib/docker"), Path("/var/lib/containerd")):
+        if reserved.exists():
+            require(work != source(reserved), "the work volume shares operating-system or runtime storage")
+
+
 def guest_offline(net=Path("/sys/class/net")):
     for interface in net.iterdir():
         if interface.name == "lo" or not int((interface / "flags").read_text(), 16) & 1:
@@ -371,9 +386,7 @@ def main():
     p.add_argument("--profile", action="append", choices=PROFILES)
     args = p.parse_args()
     os.umask(0o077)
-    mountpoint(args.state, False)
-    require(args.state.stat().st_mode & 0o077 == 0 and args.state.stat().st_uid == os.geteuid(),
-            "work volume must be privately owned by the supervisor")
+    check_work_volume(args.state)
     with (args.state / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         cleanup(args.state)
