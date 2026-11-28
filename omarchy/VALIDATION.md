@@ -17,6 +17,14 @@ The original runtime archive had SHA-256 `43f9d5e34a602b59951aaf27bdd43f8c537fe5
 
 ## Stock guest sample run
 
-During the first device-profile sample in QEMU software emulation, the pinned JVM crashed while executing compiled Saxon code in EPUBCheck. The job produced no release. Two diagnostic runs on a previously accepted EPUB reached the 120-second validator deadline with the JVM still running. This configuration did not qualify for production sample use. The input's earlier acceptance result is recorded in the [original validation report](../VALIDATION.md).
+During the first device-profile sample with QEMU's `max` CPU model, the pinned JVM crashed while executing compiled Saxon code in EPUBCheck. The job produced no release. Two single-vCPU diagnostic runs on a previously accepted EPUB reached the 120-second validator deadline with the JVM still running. Switching the emulated CPU model to `Haswell-v4` allowed the unmodified JVM to validate two previously accepted EPUBs within the original deadline. The earlier sample acceptance result is recorded in the [original validation report](../VALIDATION.md).
+
+## Second guest configuration
+
+The same Omarchy installation and pinned runtime also booted with a User-Mode Linux kernel built from the Omarchy 7.2.15-1 source and distribution patches. This guest ran the 63 core tests, four subtests, all 12 supervisor tests and the 100,000-tree campaign. It had one vCPU, 8 GiB RAM, a separate 8 GiB work volume and no virtual network adapter.
+
+Two fresh systemd jobs processed a generated one-chapter EPUB through all three profiles in a single guest boot. All six results reached RELEASED. An independent read checked both inventories, six B ledgers, each handoff and publication, and all nine gates per output. The two jobs produced identical profile hashes. After both jobs finished, the export disk was attached and the export service wrote the second job. The exported manifest, exact directory contents and all three exported EPUB hashes matched.
+
+Intake staged all 13 supplied EPUBs. An independent SHA-256 read of each staged original matched its entry in the private reference. The first supplied book stopped in runtime A before publication. On its previously accepted output, Chromium completed 60 document loads across 30 documents and opened the book with epub.js. WebKit's content process received SIGSEGV. Guest cgroups recorded zero memory-limit hits, OOM kills and PID-limit hits. The UML kernel reported a host-side memory-mapping allocation failure. The supplied collection remains unqualified on that configuration.
 
 The private sample acceptance procedure requires two complete jobs, 39 published book/profile outputs in each, actual file hashes matching the historical reference, and an independently rehashed export. The comparison and operator commands are in the [guest guide](README.md).

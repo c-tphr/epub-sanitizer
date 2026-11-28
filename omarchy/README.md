@@ -6,6 +6,8 @@ Run the entire batch in one boot of a dedicated x86-64 Omarchy VM. An unprivileg
 
 Allow about 4 vCPUs, 16 GiB of RAM and 80 GiB of disk to start. Allocate space separately for Omarchy and Docker, a bounded private work filesystem, and removable transfer media. An 8 GiB work filesystem suffices for the supplied sample set. Size larger batches for originals, candidates, handoff copies, B outputs, publication copies and incomplete jobs. A subvolume sharing the system Btrfs filesystem draws from the same storage pool and fails the work-volume check.
 
+Enable Intel VT-x or AMD-V and use the hypervisor's hardware-assisted x86-64 mode. With KVM on a single physical host, select the host CPU model using `host-passthrough`. The browser and EPUBCheck deadlines run on the guest clock. Record the hypervisor, acceleration mode and guest CPU model with the sample acceptance result.
+
 1. While the VM is empty, provision the Omarchy guest, Docker Engine with cgroup v2 controllers, and the reviewed checkout. Use an administrator account for Docker. The intake operator only needs the fixed systemd operations below. Docker group membership grants control over the guest.
 2. If provisioning a minimal Omarchy guest, install the distribution packages for Docker Engine, Buildx and Python using the normal Arch update procedure. Build the pinned pipeline image in the guest, or import a previously reviewed image using `docker load`. Record the full image ID alongside the checkout commit. The service uses this ID and runs Docker with `--pull=never`.
 3. Install the supervisor and qualify its image. Prepare the work filesystem as described below before starting qualification.
