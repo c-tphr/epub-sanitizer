@@ -33,6 +33,26 @@ It reads loose `.epub` files in that folder, one book at a time. Each book goes 
 
 The personal folder and outputs are opened by your normal user. The privileged worker receives one already-open input stream. The containers see that staged book and its job files. This workflow needs the built image and checkout. The persistent service installation, work disk and export disk apply to the longer batch workflow below.
 
+## Tidy the sanitized library
+
+From the checkout in the offline guest, preview filename and metadata changes for `~/Downloads/Sanitized EPUBs/`:
+
+```sh
+python -I omarchy/tidy.py
+```
+
+To apply that cleanup:
+
+```sh
+python -I omarchy/tidy.py --apply
+```
+
+Names use `Book Title - Author.epub`. Multiple authors appear in credit order. A book without an author uses its title. Collisions receive numbered suffixes. The script normalizes Unicode and spacing in bibliographic text and removes duplicate records with identical language, role and refinements. It preserves ISBNs, publisher, credits, series, series position and rights. It reads the embedded metadata offline.
+
+For each change, the script verifies a rebuilt EPUB through A and B and checks the metadata graph and the book’s content before updating the library. It stores the previous file under its original name in the hidden `.epubcdr-backup-…` directory printed during the run. A second preview shows which changes remain. The Downloads converter and persistent batch service continue to use their existing naming rules.
+
+Pass a quoted directory path to target a different output folder. For books originally converted with another profile, pass `--profile kindle` or `--profile web-strict` when applying changes. Use the checkout and the existing `epubcdr:omarchy` image from the conversion.
+
 ## Install the persistent batch service
 
 For jobs with retained audits and removable exports, install the systemd supervisor after the image build:

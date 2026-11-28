@@ -35,4 +35,6 @@ In a subsequent boot, UML placed its temporary guest-memory file on a private ex
 
 With guest memory on tmpfs, A produced two device-profile candidates among its first three source audits. One worker crashed and the guest kernel again reported a host-side memory-mapping failure. A then exited before it finished the batch. The supervisor withheld publication. Neither the worker crash nor this incomplete job establishes that an original is malicious.
 
+The packaged generated-book smoke command released all three profiles and rehashed the three temporary exports. A separate ordinary-user Downloads run in the UML guest used the locally tagged image and the actual sudo and Docker commands. It converted the generated EPUB, retained its input digest and original filename, and wrote one user-owned EPUB. The folder also contained a symlink, an unrelated ZIP and a nested EPUB. A focused run on a supplied device-profile book in this guest matched the B ledger, all nine gates and the historical digest.
+
 The private sample acceptance procedure requires two complete jobs, 39 published book/profile outputs in each, actual file hashes matching the historical reference, and an independently rehashed export. The comparison and operator commands are in the [guest guide](README.md).
